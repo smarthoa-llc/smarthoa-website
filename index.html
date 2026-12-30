@@ -4,29 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SmartHOA, LLC</title>
-  <meta name="description" content="SmartHOA, LLC. Software for homeowners and condominium associations.">
+  <meta name="description" content="SmartHOA, LLC. Helping homeowners and condominium associations make smarter decisions and build stronger communities.">
   <style>
-    :root { --bg: #ffffff; --ink: #1d2733; --muted: #566270; --line: #d9dee4; color-scheme: light; }
+    :root { --bg: #ffffff; --ink: #1d2733; --muted: #566270; --line: #d9dee4; --accent: #1f5f8b; --panel: #f4f6f8; color-scheme: light; }
     @media (prefers-color-scheme: dark) {
-      :root { --bg: #14191f; --ink: #e8ecf0; --muted: #9aa6b2; --line: #2b343d; color-scheme: dark; }
+      :root { --bg: #14191f; --ink: #e8ecf0; --muted: #9aa6b2; --line: #2b343d; --accent: #7db7dc; --panel: #1b222a; color-scheme: dark; }
     }
-    html, body { height: 100%; margin: 0; }
-    body { background: var(--bg); color: var(--ink); font: 18px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
-           display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
-    main { max-width: 34rem; width: 100%; }
-    h1 { font-size: 2rem; margin: 0 0 .25rem; letter-spacing: -.01em; }
-    p { margin: .5rem 0; }
-    .tagline { color: var(--muted); }
-    a { color: inherit; }
-    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .wrap { max-width: 44rem; margin: 0 auto; padding: 0 24px; }
+    header { padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em; }
+    .hero { padding: 56px 0 32px; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.2; margin: 0 0 16px; letter-spacing: -.02em; }
+    .lead { color: var(--muted); font-size: 1.1rem; margin: 0; }
+    section { padding: 28px 0; }
+    h2 { font-size: 1.2rem; margin: 0 0 12px; }
+    ul { padding-left: 1.2rem; margin: 0; }
+    li { margin: 8px 0; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px 24px; }
+    a { color: var(--accent); }
+    footer { margin-top: 32px; padding: 20px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
   </style>
 </head>
 <body>
-  <main>
-    <h1>SmartHOA, LLC</h1>
-    <p class="tagline">Software for homeowners and condominium associations.</p>
-    <p>Contact: <a href="mailto:info@smarthoa.co">info@smarthoa.co</a></p>
-    <footer>&copy; 2026 SmartHOA, LLC</footer>
+  <header>
+    <div class="wrap"><div class="brand">SmartHOA</div></div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1>Smarter decisions. Stronger communities.</h1>
+      <p class="lead">Helping homeowners and condominium associations make smarter decisions and build stronger communities.</p>
+    </div>
+
+    <section>
+      <h2>What we do</h2>
+      <p>SmartHOA, LLC creates software for homeowners and condominium associations, serving owners, board members, and the property managers who support them.</p>
+    </section>
+
+    <section>
+      <h2>About</h2>
+      <p>SmartHOA, LLC is a software company. Our first product is a mobile app for members of homeowners and condominium associations. It is in development.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <div class="panel">
+        <p style="margin:0 0 8px"><strong>SmartHOA, LLC</strong></p>
+        <p style="margin:0">Questions, support, and partnership inquiries: <a href="mailto:info@smarthoa.co">info@smarthoa.co</a></p>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">&copy; 2026 SmartHOA, LLC. All rights reserved.</div>
+  </footer>
 </body>
 </html>
