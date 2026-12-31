@@ -1,64 +1,433 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SmartHOA, LLC</title>
-  <meta name="description" content="SmartHOA, LLC. Helping homeowners and condominium associations make smarter decisions and build stronger communities.">
-  <style>
-    :root { --bg: #ffffff; --ink: #1d2733; --muted: #566270; --line: #d9dee4; --accent: #1f5f8b; --panel: #f4f6f8; color-scheme: light; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #14191f; --ink: #e8ecf0; --muted: #9aa6b2; --line: #2b343d; --accent: #7db7dc; --panel: #1b222a; color-scheme: dark; }
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    .wrap { max-width: 44rem; margin: 0 auto; padding: 0 24px; }
-    header { padding: 24px 0; border-bottom: 1px solid var(--line); }
-    .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em; }
-    .hero { padding: 56px 0 32px; }
-    h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.2; margin: 0 0 16px; letter-spacing: -.02em; }
-    .lead { color: var(--muted); font-size: 1.1rem; margin: 0; }
-    section { padding: 28px 0; }
-    h2 { font-size: 1.2rem; margin: 0 0 12px; }
-    ul { padding-left: 1.2rem; margin: 0; }
-    li { margin: 8px 0; }
-    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px 24px; }
-    a { color: var(--accent); }
-    footer { margin-top: 32px; padding: 20px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartHOA</title>
+<meta name="description" content="SmartHOA is the AI advisor for HOA and condo boards. Smarter decisions. Stronger community.">
+<meta name="theme-color" content="#0B3D91">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  /* Layout: one left-aligned column, 1120px max. Hero is text left, product
+     preview right. Light gray page, white surfaces, one deep-blue band at the
+     foot. The memorable thing is the sample answer with its sources. */
+  :root {
+    --deep: #0B3D91;
+    --action: #2563EB;
+    --action-hover: #1D4ED8;
+    --leaf: #10B981;
+    --light-blue: #E8F1FF;
+    --text: #334155;
+    --text-2: #64748B;
+    --muted: #94A3B8;
+    --bg: #F4F6F8;
+    --surface: #FFFFFF;
+    --border: #E2E8F0;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--action); outline-offset: 3px; border-radius: 6px; }
+
+  .wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 24px; }
+
+  /* Header */
+  .site-header { position: relative; z-index: 2; }
+  .site-header .wrap { display: flex; align-items: center; justify-content: flex-end; padding-block: 22px; gap: 24px; }
+  .nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; }
+  .nav a { text-decoration: none; color: var(--text); }
+  .nav a:hover { color: var(--action); }
+  .nav .nav-cta { color: var(--deep); background: var(--light-blue); padding: 10px 16px; border-radius: var(--radius-md); font-weight: 600; }
+  .nav .nav-cta:hover { color: var(--deep); background: #D6E6FF; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -10% -20% auto auto; width: 70%; aspect-ratio: 1;
+    background: radial-gradient(closest-side, var(--light-blue), rgba(232,241,255,0) 72%);
+    z-index: 0;
+  }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 48px; align-items: center; padding-block: 48px 96px; }
+  .logo { display: block; width: min(520px, 100%); height: auto; margin: 0 0 36px -6px; }
+  h1 { font-size: clamp(30px, 4.5vw, 56px); line-height: 1.06; letter-spacing: -0.035em; font-weight: 800; color: var(--deep); }
+  h1 span { display: block; white-space: nowrap; }
+  .lede { margin-top: 26px; font-size: 20px; line-height: 1.55; max-width: 34em; color: var(--text); }
+  .actions { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: var(--radius-md); background: var(--action); color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; transition: background .15s; }
+  .btn:hover { background: var(--action-hover); }
+  .status { font-size: 15px; color: var(--text-2); }
+
+  /* Product preview */
+  .device { justify-self: center; width: 100%; max-width: 392px; background: #0F172A; border-radius: 44px; padding: 10px; box-shadow: 0 30px 60px -28px rgba(11,61,145,.45), 0 0 0 1px rgba(15,23,42,.06); }
+  .screen { background: var(--bg); border-radius: 35px; padding: 20px 16px 16px; display: flex; flex-direction: column; gap: 14px; min-height: 620px; }
+  .screen-top { display: flex; align-items: center; gap: 10px; padding: 0 4px 6px; font-weight: 800; font-size: 21px; letter-spacing: -0.02em; line-height: 1; }
+  .screen-top img { width: 34px; height: 34px; object-fit: contain; }
+  .asked { align-self: flex-end; max-width: 88%; background: var(--light-blue); color: var(--deep); font-weight: 500; font-size: 15px; line-height: 1.45; padding: 12px 14px; border-radius: 16px 16px 4px 16px; }
+  .answer { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 14.5px; line-height: 1.5; }
+  .answer .direct { font-weight: 700; color: var(--deep); font-size: 16px; line-height: 1.35; }
+  .sources { display: flex; flex-direction: column; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; background: var(--light-blue); color: var(--deep); font-size: 12.5px; font-weight: 600; line-height: 1; padding: 8px 10px; border-radius: var(--radius-sm); }
+  .chip svg { width: 15px; height: 15px; flex: none; }
+  .ask { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 10px 10px 10px 16px; box-shadow: 0 6px 18px -10px rgba(11,61,145,.25); color: var(--muted); font-size: 14.5px; }
+  .ask i { width: 36px; height: 36px; border-radius: 50%; background: var(--action); display: grid; place-items: center; flex: none; }
+  .ask i svg { width: 18px; height: 18px; }
+  .caption { margin-top: 14px; text-align: center; font-size: 13px; color: var(--text-2); }
+
+  /* One orchestrated moment on load: the answer arrives, then its sources. */
+  @keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .asked { animation: arrive .5s .2s ease-out both; }
+  .answer { animation: arrive .6s .9s ease-out both; }
+  .chip { animation: arrive .45s 1.7s ease-out both; }
+  .chip + .chip { animation-delay: 1.95s; }
+
+  /* Sections */
+  section { padding-block: 88px; }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; color: var(--deep); max-width: 22em; }
+  .intro { margin-top: 16px; max-width: 40em; font-size: 18px; color: var(--text); }
+
+  .gap { background: var(--light-blue); }
+  .gap .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .gap h2 { max-width: 14em; }
+  .gap p { font-size: 18px; color: var(--text); }
+  .gap p + p { margin-top: 18px; }
+  .gap .closing { font-weight: 600; color: var(--deep); }
+
+  .how { background: var(--surface); }
+  .three { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .three h3 { margin-top: 18px; font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--deep); }
+  .three p { margin-top: 8px; color: var(--text); }
+  .icon { width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--light-blue); display: grid; place-items: center; color: var(--action); }
+  .icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+  .layers { margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .layer { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; border-top: 4px solid var(--action); }
+  .layer.law { border-top-color: var(--deep); }
+  .layer.next-step { border-top-color: var(--leaf); }
+  .layer h3 { font-size: 18px; font-weight: 600; color: var(--deep); line-height: 1.3; }
+  .layer p { margin-top: 8px; font-size: 16px; }
+  .layer .tag { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; background: var(--light-blue); color: var(--deep); font-size: 13px; font-weight: 600; padding: 7px 10px; border-radius: var(--radius-sm); line-height: 1; }
+  .layer .tag svg { width: 14px; height: 14px; }
+
+  .who { background: var(--surface); }
+  .roles { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
+  .tablist { display: flex; flex-direction: column; gap: 8px; }
+  .tab { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; background: transparent; border: 1px solid transparent; border-radius: var(--radius-lg); transition: background .15s, border-color .15s; }
+  .tab:hover { background: var(--bg); }
+  .tab[aria-selected="true"] { background: var(--light-blue); border-color: #CFE0FF; }
+  .tab .icon { flex: none; }
+  .tab[aria-selected="true"] .icon { background: var(--surface); }
+  .tab-text { display: flex; flex-direction: column; gap: 2px; }
+  .tab-name { font-size: 20px; font-weight: 600; color: var(--deep); line-height: 1.3; }
+  .tab-benefit { font-weight: 600; color: var(--action); }
+  .tab-desc { margin-top: 6px; font-size: 16px; color: var(--text); }
+  .tab[aria-selected="false"] .tab-desc { display: none; }
+
+  .chatwin { background: var(--bg); border: 1px solid var(--border); border-radius: 24px; padding: 20px; min-height: 440px; }
+  .chatpanel { display: flex; flex-direction: column; gap: 14px; }
+  .chatpanel[hidden] { display: none; }
+  .chat-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 6px; }
+  .chat-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; line-height: 1; }
+  .chat-brand img { width: 34px; height: 34px; object-fit: contain; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 13px; font-weight: 500; line-height: 1; padding: 8px 12px; border-radius: 999px; }
+  .pill svg { width: 14px; height: 14px; }
+  .chatwin .asked { animation: arrive .3s ease-out both; font-size: 16px; }
+  .chatwin .answer { animation: arrive .35s .15s ease-out both; font-size: 15.5px; }
+  .chatwin .chip { animation: arrive .3s .35s ease-out both; }
+  .chatwin .chip + .chip { animation-delay: .45s; }
+
+  .honest .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .combine { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .combine .chip { animation: none; font-size: 13.5px; padding: 9px 12px; }
+  .combine-sources { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .combine-join { align-self: center; color: var(--action); display: grid; place-items: center; width: 100%; padding-block: 4px; }
+  .combine-join svg { width: 24px; height: 24px; }
+  .combine-result { width: 100%; background: var(--deep); color: #fff; border-radius: var(--radius-md); padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; }
+  .combine-result strong { font-size: 18px; font-weight: 700; }
+  .combine-result span { font-size: 14.5px; color: #CFE0FF; }
+  .honest .intro { max-width: 32em; }
+
+  /* Footer band, after the sample brand banner */
+  .band { position: relative; overflow: hidden; background: var(--deep); color: #fff; padding-block: 72px 40px; }
+  .band::before { content: ""; position: absolute; right: -8%; bottom: -60%; width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(37,99,235,.9), rgba(37,99,235,0) 100%); }
+  .band::after { content: ""; position: absolute; right: -14%; bottom: -92%; width: 56%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(16,185,129,.85), rgba(16,185,129,0) 100%); }
+  .band .wrap { position: relative; z-index: 1; }
+  .band h2 { color: #fff; }
+  .band .intro { color: #CFE0FF; }
+  .band .btn { margin-top: 28px; background: #fff; color: var(--deep); }
+  .band .btn:hover { background: var(--light-blue); }
+  .legal { position: relative; z-index: 1; margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 14px; color: #CFE0FF; }
+  .legal a { color: #fff; }
+  .disclaimer { max-width: 52em; }
+
+  @media (max-width: 920px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 48px; padding-block: 24px 72px; }
+    .honest .wrap, .gap .wrap { grid-template-columns: 1fr; gap: 32px; }
+    .three, .layers { grid-template-columns: 1fr; gap: 28px; }
+    .layers { gap: 16px; }
+    .roles { grid-template-columns: 1fr; gap: 24px; }
+    section { padding-block: 64px; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .nav a:not(.nav-cta) { display: none; }
+    .lede { font-size: 18px; }
+    .screen { min-height: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap"><div class="brand">SmartHOA</div></div>
-  </header>
 
-  <main class="wrap">
-    <div class="hero">
-      <h1>Smarter decisions. Stronger communities.</h1>
-      <p class="lead">Helping homeowners and condominium associations make smarter decisions and build stronger communities.</p>
-    </div>
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#sources">Sources</a>
+      <a href="#who">Who it's for</a>
+      <a class="nav-cta" href="mailto:info@smarthoa.co">Contact</a>
+    </nav>
+  </div>
+</header>
 
-    <section>
-      <h2>What we do</h2>
-      <p>SmartHOA, LLC creates software for homeowners and condominium associations, serving owners, board members, and the property managers who support them.</p>
-    </section>
-
-    <section>
-      <h2>About</h2>
-      <p>SmartHOA, LLC is a software company. Our first product is a mobile app for members of homeowners and condominium associations. It is in development.</p>
-    </section>
-
-    <section>
-      <h2>Contact</h2>
-      <div class="panel">
-        <p style="margin:0 0 8px"><strong>SmartHOA, LLC</strong></p>
-        <p style="margin:0">Questions, support, and partnership inquiries: <a href="mailto:info@smarthoa.co">info@smarthoa.co</a></p>
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <img class="logo" src="assets/logo.png" width="830" height="205" alt="SmartHOA. The AI advisor for HOA &amp; Condo Boards.">
+        <h1><span>Smarter decisions.</span><span>Stronger community.</span></h1>
+        <p class="lede">Ask a question in plain language and get an answer drawn from your governing documents and state law, with the sources shown.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:info@smarthoa.co">Contact us</a>
+          <span class="status">The mobile app is in development.</span>
+        </div>
       </div>
-    </section>
-  </main>
 
-  <footer>
-    <div class="wrap">&copy; 2026 SmartHOA, LLC. All rights reserved.</div>
-  </footer>
+      <div>
+        <div class="device" role="img" aria-label="Example of the SmartHOA app answering a board member's question about fines, with the sources it used">
+          <div class="screen" aria-hidden="true">
+            <div class="screen-top"><img src="assets/mark.png" width="184" height="192" alt=""><span><span style="color:var(--deep)">Smart</span><span style="color:var(--action)">HOA</span></span></div>
+            <div class="asked">Can the board fine an owner without giving them a chance to respond?</div>
+            <div class="answer">
+              <div class="direct">Not without notice and a hearing.</div>
+              <div>Florida law requires an association to give an owner notice and an opportunity for a hearing before a fine is imposed. Your declaration sets out the same steps and who must hear the case.</div>
+              <div class="sources">
+                <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Declaration · Article XI §4</span>
+                <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Florida Statutes · Chapter 718</span>
+              </div>
+            </div>
+            <div class="ask"><span>Ask SmartHOA anything...</span><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
+          </div>
+        </div>
+        <p class="caption">Illustrative example. Documents and citations are samples.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="gap">
+    <div class="wrap">
+      <h2>Running an association is hard, and no one trains you for it.</h2>
+      <div>
+        <p>You volunteered to help your community. Now you are reading a declaration written in legalese, working out what state law requires, and being asked to rule on situations you have never seen before.</p>
+        <p>Attorney time is costly, and not every question needs it. Your property manager can help, but not with everything, and not at 7pm before the board meeting. Most of the time, you are working it out on your own.</p>
+        <p class="closing">SmartHOA is where you turn. Ask the question, and get an answer you can trust, with the sources to back it up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2>Answers a board can check before it acts</h2>
+      <p class="intro">Governing documents are long, and state law adds more. SmartHOA does the reading and shows its work.</p>
+      <div class="three">
+        <div>
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+          <h3>Ask in plain language</h3>
+          <p>Type the question the way you would put it to a colleague. No legal vocabulary needed.</p>
+        </div>
+        <div>
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+          <h3>Start from your own documents</h3>
+          <p>SmartHOA reads your declaration, bylaws and rules, and finds the provisions that apply to your question.</p>
+        </div>
+        <div>
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></div>
+          <h3>See where it came from</h3>
+          <p>Each answer names the document, article and page it relied on, so you can open the original and confirm.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="wrap">
+      <h2>A bylaw, a statute and a suggestion are not the same thing</h2>
+      <p class="intro">SmartHOA keeps them apart, so a board can tell what is required from what is only advisable. SmartHOA covers all 50 states for homeowners' associations, condominium associations and co-ops.</p>
+      <div class="layers">
+        <div class="layer">
+          <h3>Your association's documents</h3>
+          <p>Declaration, bylaws, rules and amendments, quoted from the pages they appear on.</p>
+          <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Declaration · Article VII §3</span>
+        </div>
+        <div class="layer law">
+          <h3>State law</h3>
+          <p>The statutes that apply to your type of association, cited by chapter and section.</p>
+          <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Florida Statutes · Chapter 718</span>
+        </div>
+        <div class="layer next-step">
+          <h3>Practical next steps</h3>
+          <p>What boards commonly do next, marked as a suggestion rather than a requirement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="who" id="who">
+    <div class="wrap">
+      <h2>SmartHOA works for everyone in the community</h2>
+      <p class="intro">Whether you make the decisions, live with them, or help carry them out, SmartHOA gives you a clear answer and the source behind it. Pick a role to see a sample question.</p>
+      <div class="roles">
+        <div class="tablist" role="tablist" aria-label="Choose a role" aria-orientation="vertical">
+        <button class="tab" role="tab" type="button" id="tab-board" aria-controls="panel-board" aria-selected="true" tabindex="0">
+          <span class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.3c2.5.2 4.5 2.4 4.5 5.2"/></svg></span>
+          <span class="tab-text"><span class="tab-name">Board members</span><span class="tab-benefit">Be ready for every decision.</span><span class="tab-desc">Check what your documents and state law say before you vote, prepare for meetings, and explain decisions to owners with the source in hand.</span></span>
+        </button>
+        <button class="tab" role="tab" type="button" id="tab-owner" aria-controls="panel-owner" aria-selected="false" tabindex="-1">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg></span>
+          <span class="tab-text"><span class="tab-name">Unit owners</span><span class="tab-benefit">Get answers when you need them.</span><span class="tab-desc">Have a question about a rule, an assessment or your rights? Get a clear answer right away, without waiting on a reply.</span></span>
+        </button>
+        <button class="tab" role="tab" type="button" id="tab-pm" aria-controls="panel-pm" aria-selected="false" tabindex="-1">
+          <span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+          <span class="tab-text"><span class="tab-name">Property managers</span><span class="tab-benefit">Advise your boards with confidence.</span><span class="tab-desc">Back your recommendations with each association's own documents and state law, and give every board you serve consistent, sourced answers.</span></span>
+        </button>
+        </div>
+        <div>
+          <div class="chatwin">
+          <div class="chatpanel" role="tabpanel" id="panel-board" aria-labelledby="tab-board">
+            <div class="chat-top">
+              <span class="chat-brand"><img src="assets/mark.png" width="184" height="192" alt=""><span><span style="color:var(--deep)">Smart</span><span style="color:var(--action)">HOA</span></span></span>
+              <span class="pill">Your association</span>
+            </div>
+            <div class="asked">An owner asked to see our financial records. How long do we have to respond?</div>
+            <div class="answer">
+              <div class="direct">Within 10 working days of a written request.</div>
+              <div>Florida law gives owners the right to inspect the association's official records, and the association must make them available within 10 working days of receiving the request. Your bylaws also require the records to be kept at the association's office.</div>
+              <div class="sources"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Bylaws · Article X §2</span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Florida Statutes · Chapter 718</span></div>
+            </div>
+          </div>
+          <div class="chatpanel" role="tabpanel" id="panel-owner" aria-labelledby="tab-owner" hidden>
+            <div class="chat-top">
+              <span class="chat-brand"><img src="assets/mark.png" width="184" height="192" alt=""><span><span style="color:var(--deep)">Smart</span><span style="color:var(--action)">HOA</span></span></span>
+              <span class="pill">Your association</span>
+            </div>
+            <div class="asked">Can I look at my association's financial records?</div>
+            <div class="answer">
+              <div class="direct">Yes. Owners have a right to inspect them.</div>
+              <div>Florida law lets unit owners inspect the association's official records, including its financial records. Make the request in writing, and the association has 10 working days to make them available. Your bylaws say where the records are kept.</div>
+              <div class="sources"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Bylaws · Article X §2</span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Florida Statutes · Chapter 718</span></div>
+            </div>
+          </div>
+          <div class="chatpanel" role="tabpanel" id="panel-pm" aria-labelledby="tab-pm" hidden>
+            <div class="chat-top">
+              <span class="chat-brand"><img src="assets/mark.png" width="184" height="192" alt=""><span><span style="color:var(--deep)">Smart</span><span style="color:var(--action)">HOA</span></span></span>
+              <span class="pill">Sample Condominium Association<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </div>
+            <div class="asked">When should the annual election for this association be scheduled?</div>
+            <div class="answer">
+              <div class="direct">In June.</div>
+              <div>This association's bylaws say the annual election must be held in June each year.</div>
+              <div class="sources"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Bylaws · Article III §2</span></div>
+            </div>
+          </div>
+          </div>
+          <p class="caption">Illustrative example. Documents and citations are samples.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="honest">
+    <div class="wrap">
+      <div>
+        <h2>One answer from every source that applies</h2>
+        <p class="intro">Real questions rarely have a one-line answer. SmartHOA reads your declaration, bylaws, rules and policies together with state law, then explains what they mean for your situation, with each source shown.</p>
+      </div>
+      <div>
+        <div class="combine" role="img" aria-label="Example: a declaration, bylaws, rules and a state statute combined into one clear answer">
+          <div class="combine-sources" aria-hidden="true">
+            <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Declaration · Article VII §3</span>
+            <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Bylaws · Article IV §2</span>
+            <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Rules &amp; Regulations · Section 12</span>
+            <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Florida Statutes · Chapter 718</span>
+          </div>
+          <div class="combine-join" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+          <div class="combine-result" aria-hidden="true"><strong>One clear answer</strong><span>Explained for your situation</span></div>
+        </div>
+        <p class="caption">Illustrative example. Documents and citations are samples.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <h2>Smarter decisions. Stronger community.</h2>
+    <p class="intro">Interested in SmartHOA for your association or the associations you manage? Get in touch.</p>
+    <a class="btn" href="mailto:info@smarthoa.co">info@smarthoa.co</a>
+    <div class="legal">
+      <span>© 2026 SmartHOA, LLC. All rights reserved.</span>
+      <span class="disclaimer">SmartHOA provides information, not legal advice. For legal questions, consult an attorney licensed in your state.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.roles [role="tab"]'));
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t, false); });
+      t.addEventListener('keydown', function (e) {
+        var j = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = tabs.length - 1;
+        if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+      });
+    });
+  })();
+</script>
 </body>
 </html>
